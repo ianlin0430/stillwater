@@ -2,15 +2,31 @@
 
 A local macOS wetland observatory built with Godot 4.6.3. Watch minnows, frogs, midges, voles and herons interact across a lake, wetland and woodland. Animals feed, reproduce, age, migrate and die; population collapse is possible.
 
-## Open the app
+This repository holds two separate Godot projects:
 
-Double-click `builds/Stillwater.app`, or run from this folder:
+- **Stillwater** (this folder): the wetland described below.
+- **Stillwater Reef** ([`stream/`](stream/README.md)): a small pixel-art reef aquarium with its own app and saves.
+
+## Run it
+
+Built apps are not in the repository. Install [Godot 4.6.3](https://godotengine.org/download/archive/4.6.3-stable/), then from this folder:
 
 ```sh
+godot --headless --path . --import   # first time only
+godot --path .
+```
+
+For the reef, run the same two commands inside `stream/`.
+
+To make a Mac app instead, install the macOS export templates for 4.6.3 and run:
+
+```sh
+mkdir -p builds
+godot --headless --path . --export-release macOS builds/Stillwater.app
 open builds/Stillwater.app
 ```
 
-The app runs offline. The included universal Mac build is locally signed for personal use.
+The app runs offline.
 
 ## Observe and experiment
 
@@ -59,3 +75,7 @@ codesign --verify --deep --strict builds/Stillwater.app
 ```
 
 Long-run tests cover seeds 42, 812 and 240921 for ten years each. A single seed can be supplied after `--`. Results and logs are in `artifacts/`. Packaged QA uses an isolated world, writes screenshots and reports to the app's user-data directory, and exits automatically without touching saved worlds. Its ecological pass captures naturally occurring feeding, pursuit, fleeing, reproduction and all four seasons, and checks the cutaway's organism IDs against the shared snapshot.
+
+## License
+
+[MIT](LICENSE)
